@@ -1,2 +1,43 @@
 <!-- 🔴 HARD · Exercise F3: copy food.html from 03-PRACTICE.md here (replace this line). -->
 <!-- Flask only finds templates in a folder named exactly "templates", next to app.py. -->
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Favourite Food</title>
+</head>
+
+<body>
+
+    <h1>🍕 Favourite Food Form</h1>
+
+    <form method="POST">
+
+        <label>What is your favourite food?</label>
+        <input type="text" name="food" required>
+
+        <br><br>
+
+        <!-- TODO: Add meal dropdown -->
+        <label>Select your meal:</label>
+
+        <select name="meal">
+            <option value="Breakfast">Breakfast</option>
+            <option value="Lunch">Lunch</option>
+            <option value="Dinner">Dinner</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+    {% if food %}
+    <h2>Nice, {{ food }} is tasty! 😋</h2>
+    <p>Your selected meal: {{ meal }}</p>
+    {% endif %}
+
+</body>
+
+</html>
